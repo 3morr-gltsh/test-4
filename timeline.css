@@ -1,0 +1,118 @@
+/* ====================================================================
+   2. MEMORY TIMELINE
+   Vertical timeline with a center spine on desktop (alternating cards)
+   collapsing to a single left-aligned spine on mobile. Cards reveal on
+   scroll via .reveal (toggled in js/main.js IntersectionObserver).
+==================================================================== */
+
+.timeline-section {
+  padding: var(--space-2xl) var(--space-md);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--blush) 100%);
+}
+
+.timeline-track {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding-top: var(--space-lg);
+}
+
+/* center spine line */
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, var(--gold) 0 10px, transparent 10px 18px);
+  transform: translateX(-50%);
+  opacity: .7;
+}
+
+.memory-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  margin-bottom: var(--space-xl);
+}
+.memory-card:nth-child(odd)  { justify-content: flex-start; }
+.memory-card:nth-child(even) { justify-content: flex-end; }
+
+.memory-card__inner {
+  width: 44%;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm);
+  box-shadow: var(--shadow-paper);
+  position: relative;
+}
+
+/* connecting dot on the spine */
+.memory-card__inner::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--rose-deep);
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.memory-card:nth-child(odd) .memory-card__inner::after  { right: -7%; transform: translateX(50%); }
+.memory-card:nth-child(even) .memory-card__inner::after { left: -7%; transform: translateX(-50%); }
+
+.memory-card__media {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: var(--blush);
+}
+.memory-card__media img,
+.memory-card__media video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease-soft);
+}
+.memory-card:hover .memory-card__media img,
+.memory-card:hover .memory-card__media video { transform: scale(1.06); }
+
+.memory-card__petal {
+  position: absolute;
+  font-size: 1.4rem;
+  opacity: .85;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.memory-card__date {
+  display: inline-block;
+  font-family: var(--font-script2);
+  font-size: 1.05rem;
+  color: var(--gold);
+  margin: var(--space-xs) 0 0 .4rem;
+}
+.memory-card__text {
+  margin: .25rem .4rem var(--space-xs);
+  font-size: .98rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.memory-card__title {
+  margin: .6rem .4rem 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--rose-deep);
+}
+
+@media (max-width: 760px) {
+  .timeline-track::before { left: 22px; }
+  .memory-card,
+  .memory-card:nth-child(odd),
+  .memory-card:nth-child(even) { justify-content: flex-start; padding-left: 44px; }
+  .memory-card__inner { width: 100%; }
+  .memory-card:nth-child(odd) .memory-card__inner::after,
+  .memory-card:nth-child(even) .memory-card__inner::after {
+    left: -36px; right: auto; transform: none;
+  }
+}

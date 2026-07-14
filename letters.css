@@ -1,0 +1,330 @@
+/* ====================================================================
+   3. LETTERS SECTION — envelope grid + full-screen letter overlay
+   This is the centerpiece of the gift. Each envelope opens a themed,
+   full-screen "page" (.letter-overlay) whose look is entirely driven
+   by the data-mood="" attribute set in js/letters.js — see the
+   "LETTER MOOD THEMES" block at the bottom of this file.
+==================================================================== */
+
+.letters-section {
+  padding: var(--space-2xl) var(--space-md);
+  background: var(--beige);
+  position: relative;
+}
+
+.envelope-grid {
+  max-width: var(--content-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+  gap: var(--space-lg) var(--space-md);
+  justify-items: center;
+  justify-content: center;
+}
+
+/* ---- Envelope card ----------------------------------------------------*/
+.envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 3/2;
+  cursor: pointer;
+  perspective: 900px;
+  padding: 0;
+}
+.envelope__body {
+  position: relative;
+  display: block;
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, var(--white), var(--blush));
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform .45s var(--ease-out-back), box-shadow .45s;
+}
+.envelope:hover .envelope__body {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: var(--shadow-deep);
+}
+
+/* envelope flap (triangle) */
+.envelope__flap {
+  position: absolute;
+  display: block;
+  top: 0; left: 0; right: 0;
+  height: 58%;
+  background: linear-gradient(160deg, var(--rose-pink), var(--dusty-pink));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform .6s var(--ease-soft);
+  z-index: 2;
+}
+.envelope:hover .envelope__flap { transform: rotateX(-12deg); }
+
+.envelope__seal {
+  position: absolute;
+  display: grid;
+  top: 38%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.envelope__label {
+  position: absolute;
+  display: block;
+  bottom: 14px; left: 0; right: 0;
+  text-align: center;
+  z-index: 1;
+}
+.envelope__num {
+  font-family: var(--font-script2);
+  color: var(--rose-deep);
+  font-size: 1.4rem;
+  display: block;
+}
+.envelope__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  display: block;
+}
+
+/* ---- Letter overlay shell ---------------------------------------------*/
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s var(--ease-soft), visibility 0s linear .6s;
+  padding: var(--space-md);
+  overflow-y: auto;
+}
+.letter-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .6s var(--ease-soft), visibility 0s;
+}
+
+.letter-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+.letter-close {
+  position: absolute;
+  top: var(--space-md); right: var(--space-md);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  backdrop-filter: blur(6px);
+  display: grid; place-items: center;
+  z-index: 5;
+  transition: transform .3s var(--ease-out-back), background .3s;
+}
+.letter-close:hover { transform: rotate(90deg); background: rgba(255,255,255,.4); }
+.letter-close svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+.letter-paper {
+  position: relative;
+  z-index: 3;
+  width: min(640px, 100%);
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  transform: translateY(40px) scale(.96);
+  opacity: 0;
+  transition: transform .7s var(--ease-out-back) .15s, opacity .6s var(--ease-soft) .15s;
+}
+.letter-overlay.is-open .letter-paper {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.letter-deco { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+
+.letter-kicker {
+  font-family: var(--font-script2);
+  font-size: 1.2rem;
+  margin: 0 0 .2rem;
+  opacity: .85;
+}
+.letter-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  margin: 0 0 1.1rem;
+}
+.letter-body {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+.letter-body p { margin: 0 0 1em; }
+.letter-sign {
+  margin-top: 1.6rem;
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+}
+
+/* ---- Letter nav (prev/next + dots) -------------------------------------*/
+.letter-nav {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  z-index: 5;
+}
+.letter-nav__btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.3);
+  color: inherit;
+  font-size: 1.3rem;
+  display: grid; place-items: center;
+  backdrop-filter: blur(6px);
+  transition: transform .25s var(--ease-out-back), background .25s;
+}
+.letter-nav__btn:hover { transform: scale(1.12); background: rgba(255,255,255,.5); }
+.letter-nav__dots { display: flex; gap: .4rem; }
+.letter-nav__dots span {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.45);
+  transition: background .3s, transform .3s;
+  cursor: pointer;
+}
+.letter-nav__dots span.is-active { background: currentColor; transform: scale(1.3); }
+
+/* =====================================================================
+   LETTER MOOD THEMES
+   Each mood sets the overlay background, paper background, text color,
+   typography accent and small decorative touches — fulfilling the brief
+   that "every letter has a different background / mood / typography".
+===================================================================== */
+
+/* ---- Letter 1 — Warm pink paper, slow snowfall, soft & gentle -------- */
+.letter-overlay[data-mood="pink-snow"] {
+  background: radial-gradient(circle at 50% 20%, #ffe3e8 0%, #f7c8d2 55%, #e9a8b6 100%);
+  color: var(--l1-ink);
+}
+.letter-overlay[data-mood="pink-snow"] .letter-paper {
+  background: linear-gradient(165deg, #fff6f8, #fbe6ec);
+  box-shadow: var(--shadow-deep);
+  border: 1px solid rgba(255,255,255,.6);
+}
+.letter-overlay[data-mood="pink-snow"] .letter-kicker,
+.letter-overlay[data-mood="pink-snow"] .letter-sign { color: var(--l1-accent); }
+.letter-overlay[data-mood="pink-snow"] .letter-heading { font-family: var(--font-display); }
+
+/* ---- Letter 2 — Beige + roses, floating memory polaroids ------------- */
+.letter-overlay[data-mood="beige-rose"] {
+  background:
+    radial-gradient(circle at 80% 10%, rgba(255,255,255,.5), transparent 50%),
+    linear-gradient(160deg, #f3e8d6 0%, #e7d3b6 60%, #ddc29a 100%);
+  color: var(--l2-ink);
+}
+.letter-overlay[data-mood="beige-rose"] .letter-paper {
+  background: var(--cream);
+  border: 2px solid var(--gold-soft);
+}
+.letter-overlay[data-mood="beige-rose"] .letter-kicker,
+.letter-overlay[data-mood="beige-rose"] .letter-sign { color: var(--l2-accent); font-family: var(--font-script2); }
+.letter-overlay[data-mood="beige-rose"] .letter-heading { font-family: var(--font-display); font-style: italic; }
+
+/* ---- Letter 3 — Red romantic, candle glow ------------------------------*/
+.letter-overlay[data-mood="candle-red"] {
+  background: radial-gradient(ellipse at 50% 65%, #5a2228 0%, #3c181b 55%, #220c0e 100%);
+  color: var(--l3-ink);
+}
+.letter-overlay[data-mood="candle-red"] .letter-paper {
+  background: linear-gradient(180deg, rgba(60,24,27,.85), rgba(40,16,18,.92));
+  border: 1px solid rgba(232,180,186,.25);
+  box-shadow: 0 0 80px 10px rgba(232,150,120,.18), var(--shadow-deep);
+}
+.letter-overlay[data-mood="candle-red"] .letter-kicker,
+.letter-overlay[data-mood="candle-red"] .letter-sign { color: var(--l3-accent); }
+.letter-overlay[data-mood="candle-red"] .letter-heading { font-family: var(--font-display); color: #f6d8c8; }
+
+/* candle flame glow elements, positioned via JS in .letter-deco */
+.candle-glow {
+  position: absolute;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,200,140,.45), transparent 70%);
+  animation: candle-flicker 3.4s ease-in-out infinite;
+  filter: blur(6px);
+}
+@keyframes candle-flicker {
+  0%, 100% { opacity: .55; transform: scale(1); }
+  50%      { opacity: .85; transform: scale(1.08); }
+}
+
+/* ---- Letter 4 — Scrapbook style, polaroids everywhere ------------------*/
+.letter-overlay[data-mood="scrapbook"] {
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(201,123,134,.06) 39px),
+    linear-gradient(160deg, #f9f2e4 0%, #f3e6cf 100%);
+  color: var(--l4-ink);
+}
+.letter-overlay[data-mood="scrapbook"] .letter-paper {
+  background: var(--white);
+  box-shadow: var(--shadow-deep);
+  transform-origin: center;
+}
+.letter-overlay[data-mood="scrapbook"] .letter-kicker,
+.letter-overlay[data-mood="scrapbook"] .letter-sign { color: var(--l4-accent); font-family: var(--font-script2); }
+.letter-overlay[data-mood="scrapbook"] .letter-heading { font-family: var(--font-display); }
+.scrap-polaroid {
+  position: absolute;
+  width: 90px;
+  background: var(--white);
+  padding: 6px 6px 16px;
+  box-shadow: 0 8px 16px rgba(0,0,0,.18);
+  font-size: 0;
+}
+.scrap-polaroid img { width: 100%; border-radius: 1px; }
+
+/* ---- Letter 5 — Dreamy night sky, stars + moonlight ---------------------*/
+.letter-overlay[data-mood="night-sky"] {
+  background: radial-gradient(ellipse at 50% 0%, #2c2d57 0%, #1c1d3a 45%, #100f24 100%);
+  color: var(--l5-ink);
+}
+.letter-overlay[data-mood="night-sky"] .letter-paper {
+  background: rgba(28,29,58,.55);
+  border: 1px solid rgba(227,207,157,.25);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 70px rgba(120,110,200,.25), var(--shadow-deep);
+}
+.letter-overlay[data-mood="night-sky"] .letter-kicker,
+.letter-overlay[data-mood="night-sky"] .letter-sign { color: var(--l5-accent); }
+.letter-overlay[data-mood="night-sky"] .letter-heading { font-family: var(--font-display); color: #f3ecff; }
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .25; transform: scale(.8); }
+  50%      { opacity: 1; transform: scale(1.15); }
+}
+
+@media (max-width: 540px) {
+  .letter-paper { max-height: 80vh; padding: 1.6rem 1.3rem; }
+  /* Lifted clear of the persistent music player pill, which also docks
+     bottom-left on small screens — avoids the two controls overlapping. */
+  .letter-nav { bottom: 86px; }
+  .scrap-polaroid { display: none; }
+}

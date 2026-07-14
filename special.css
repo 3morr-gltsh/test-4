@@ -1,0 +1,100 @@
+/* ====================================================================
+   4. SPECIAL MOMENTS — interactive flower garden
+   A loosely-scattered field of clickable flower emojis. Clicking one
+   reveals a hidden note (popup) and marks itself "found". Progress is
+   tracked in js/special.js.
+==================================================================== */
+
+.special-section {
+  padding: var(--space-2xl) var(--space-md);
+  background: linear-gradient(180deg, var(--blush) 0%, var(--rose-pink) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.garden {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  height: clamp(420px, 60vh, 620px);
+}
+
+.flower-spot {
+  position: absolute;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  background: none;
+  filter: drop-shadow(0 6px 10px rgba(90,50,50,.18));
+  transition: transform .35s var(--ease-out-back);
+  animation: gentle-bob 5s ease-in-out infinite;
+  animation-delay: var(--bob-delay, 0s);
+}
+.flower-spot:hover { transform: scale(1.18) rotate(-6deg); }
+.flower-spot.is-found {
+  filter: drop-shadow(0 6px 14px rgba(201,168,106,.55));
+}
+.flower-spot.is-found::after {
+  content: '✓';
+  position: absolute;
+  top: -6px; right: -6px;
+  width: 18px; height: 18px;
+  background: var(--gold);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: .65rem;
+  display: grid; place-items: center;
+}
+
+.garden-progress {
+  text-align: center;
+  margin-top: var(--space-md);
+  font-family: var(--font-script2);
+  font-size: 1.2rem;
+  color: var(--soft-red);
+}
+
+/* ---- Hidden note popup --------------------------------------------------*/
+.note-popup {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-popup);
+  display: grid;
+  place-items: center;
+  background: rgba(74,54,54,.45);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s var(--ease-soft), visibility 0s linear .4s;
+  padding: var(--space-md);
+}
+.note-popup.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .4s var(--ease-soft), visibility 0s;
+}
+.note-card {
+  position: relative;
+  max-width: 380px;
+  width: 100%;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  box-shadow: var(--shadow-deep);
+  transform: scale(.85) rotate(-2deg);
+  transition: transform .45s var(--ease-out-back);
+  text-align: center;
+}
+.note-popup.is-open .note-card { transform: scale(1) rotate(0deg); }
+.note-text {
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--soft-red);
+  margin: 0;
+}
+.note-close {
+  position: absolute;
+  top: 10px; right: 14px;
+  font-size: 1.4rem;
+  color: var(--ink-soft);
+  line-height: 1;
+}

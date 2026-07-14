@@ -1,0 +1,71 @@
+/* ====================================================================
+   DESIGN TOKENS
+   Every color, font, spacing and timing value the site uses lives here.
+   Change a value once, it ripples everywhere — keeps the whole gift
+   visually consistent across landing / timeline / letters / gallery.
+==================================================================== */
+:root {
+  /* ---- Color palette --------------------------------------------- */
+  --rose-deep:    #c97b86;   /* primary rose accent, buttons, headings */
+  --rose-pink:    #f3c9d1;   /* soft pink, card backgrounds            */
+  --blush:        #fbe6ea;   /* lightest blush wash                    */
+  --beige:        #efe3d2;   /* warm beige, paper texture base         */
+  --beige-deep:   #ddc9ab;   /* deeper beige for borders/shadows       */
+  --cream:        #fbf7f0;   /* cream white, main page background      */
+  --soft-red:     #b5494f;   /* deeper romantic red accent             */
+  --dusty-pink:   #d9a3ad;   /* dusty pink mid-tone                    */
+  --ink:          #4a3636;   /* warm near-black for body text          */
+  --ink-soft:     #7a6359;   /* softer brown-grey for secondary text   */
+  --gold:         #c9a86a;   /* small gold details / dividers          */
+  --gold-soft:    #e3cf9d;
+  --white:        #fffdfa;
+
+  /* ---- Letter mood palettes (one per envelope) --------------------- */
+  --l1-bg:        #fbe9ee;  --l1-accent:#c97b86; --l1-ink:#5a3b40;
+  --l2-bg:        #f1e6d6;  --l2-accent:#b5494f; --l2-ink:#4a3424;
+  --l3-bg:        #3c181b;  --l3-accent:#e8b4ba; --l3-ink:#f6e3d8;
+  --l4-bg:        #f6efe2;  --l4-accent:#c97b86; --l4-ink:#4a3636;
+  --l5-bg:        #1c1d3a;  --l5-accent:#e3cf9d; --l5-ink:#e9e3f3;
+
+  /* ---- Typography ---------------------------------------------------
+     display : Playfair Display — elegant romantic serif for headings
+     script  : Dancing Script   — primary handwritten / love-letter voice
+     script2 : Caveat           — secondary handwriting, for variety
+     body    : Quicksand        — soft rounded body copy, cute + premium
+  ------------------------------------------------------------------- */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-script:  'Dancing Script', cursive;
+  --font-script2: 'Caveat', cursive;
+  --font-body:    'Quicksand', system-ui, sans-serif;
+
+  /* ---- Spacing scale ------------------------------------------------ */
+  --space-xs:  .5rem;
+  --space-sm:  1rem;
+  --space-md:  1.75rem;
+  --space-lg:  3rem;
+  --space-xl:  5rem;
+  --space-2xl: 8rem;
+
+  /* ---- Radii / shadows ----------------------------------------------*/
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --shadow-soft:  0 10px 30px -10px rgba(90, 50, 50, .25);
+  --shadow-deep:  0 25px 60px -15px rgba(60, 30, 30, .35);
+  --shadow-paper: 0 2px 0 rgba(255,255,255,.6) inset, 0 18px 40px -12px rgba(90,50,50,.28);
+
+  /* ---- Motion ---------------------------------------------------------*/
+  --ease-soft: cubic-bezier(.22,.61,.36,1);
+  --ease-out-back: cubic-bezier(.34,1.56,.64,1);
+  --dur-fast: .35s;
+  --dur-med: .7s;
+  --dur-slow: 1.4s;
+
+  /* ---- Layout ----------------------------------------------------------*/
+  --content-w: 1180px;
+  --z-canvas: 5;
+  --z-content: 10;
+  --z-overlay: 100;
+  --z-player: 200;
+  --z-popup: 300;
+}

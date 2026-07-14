@@ -1,0 +1,105 @@
+/* ====================================================================
+   6. FINAL PAGE — big emotional ending
+   Deep rose-to-night gradient, drifting rose emoji, soft snowbed glow,
+   final message and the "Replay Our Story" button.
+==================================================================== */
+
+.finale-section {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding: var(--space-2xl) var(--space-md);
+  background: linear-gradient(180deg, #2a1418 0%, #4a2026 45%, #6b2f37 75%, #8a3f47 100%);
+  color: var(--blush);
+}
+
+.finale-roses {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.finale-roses .rose {
+  position: absolute;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  opacity: .5;
+  animation: rose-drift 14s linear infinite;
+}
+.finale-roses .rose:nth-child(1) { left: 8%;  top: 110%; animation-delay: 0s; }
+.finale-roses .rose:nth-child(2) { left: 25%; top: 110%; animation-delay: 2.4s; }
+.finale-roses .rose:nth-child(3) { left: 50%; top: 110%; animation-delay: 4.8s; }
+.finale-roses .rose:nth-child(4) { left: 72%; top: 110%; animation-delay: 7.2s; }
+.finale-roses .rose:nth-child(5) { left: 88%; top: 110%; animation-delay: 9.6s; }
+
+@keyframes rose-drift {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: .55; }
+  90%  { opacity: .45; }
+  100% { transform: translateY(-130vh) rotate(40deg); opacity: 0; }
+}
+
+.finale-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+.finale-eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  color: var(--gold-soft);
+  margin: 0 0 .4rem;
+}
+.finale-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  line-height: 1.18;
+  margin: 0 0 var(--space-md);
+}
+.finale-title span {
+  display: block;
+  font-style: italic;
+  color: var(--rose-pink);
+  margin-top: .2rem;
+}
+.finale-message {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: rgba(251,230,234,.88);
+  margin: 0 auto var(--space-sm);
+}
+.finale-sign {
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  color: var(--gold-soft);
+  margin: 0 0 var(--space-lg);
+}
+
+.btn-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: 1rem 2.2rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,.1);
+  border: 1.5px solid var(--gold-soft);
+  color: var(--blush);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .02em;
+  backdrop-filter: blur(6px);
+  transition: transform .35s var(--ease-out-back), background .35s;
+}
+.btn-replay span { font-size: 1.2rem; display: inline-block; transition: transform .6s var(--ease-soft); }
+.btn-replay:hover { transform: translateY(-4px); background: rgba(255,255,255,.18); }
+.btn-replay:hover span { transform: rotate(-360deg); }
+
+.finale-snowbed {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 18vh;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,.08));
+  pointer-events: none;
+}

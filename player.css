@@ -1,0 +1,68 @@
+/* ====================================================================
+   GLOBAL MUSIC PLAYER
+   A small persistent pill, fixed bottom-left, showing play/pause,
+   current track title and a progress bar. Stays visible across every
+   section so the soundtrack always feels present.
+==================================================================== */
+
+.music-player {
+  position: fixed;
+  left: var(--space-sm);
+  bottom: var(--space-sm);
+  z-index: var(--z-player);
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  background: rgba(255,253,250,.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(201,123,134,.25);
+  border-radius: 999px;
+  padding: .5rem .9rem .5rem .5rem;
+  box-shadow: var(--shadow-soft);
+  max-width: min(86vw, 320px);
+  transition: transform .4s var(--ease-out-back);
+}
+.music-player:hover { transform: translateY(-3px); }
+
+.player-toggle {
+  width: 38px; height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose-deep), var(--soft-red));
+  display: grid; place-items: center;
+  box-shadow: 0 4px 10px rgba(181,73,79,.4);
+}
+.player-disc {
+  width: 18px; height: 18px;
+  display: grid; place-items: center;
+}
+.player-disc svg { width: 100%; height: 100%; fill: var(--white); }
+
+.player-meta { min-width: 0; flex: 1; }
+.player-track {
+  margin: 0 0 .25rem;
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.player-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--rose-pink);
+  overflow: hidden;
+}
+.player-progress {
+  height: 100%;
+  width: 0%;
+  background: var(--rose-deep);
+  transition: width .25s linear;
+}
+
+@media (max-width: 480px) {
+  .music-player { max-width: 78vw; padding: .4rem .7rem .4rem .4rem; }
+  .player-track { font-size: .7rem; }
+}

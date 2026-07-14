@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For You — happy birthday Nonyyyy</title>
+<meta name="description" content="A romantic interactive birthday gift, made with love.">
+
+<!-- ============================================================
+     GOOGLE FONTS
+     Playfair Display  -> elegant romantic serif (headlines / titles)
+     Dancing Script     -> handwritten love-letter script (signatures, accents)
+     Caveat             -> second handwriting voice, for variety between letters
+     Quicksand          -> soft rounded body font (Y2K-cute, easy to read)
+============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     STYLESHEETS (split by concern, loaded in cascade order)
+============================================================ -->
+<link rel="stylesheet" href="variables.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="timeline.css">
+<link rel="stylesheet" href="letters.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="finale.css">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+
+<!-- ============================================================
+     AMBIENT CANVAS LAYERS
+     Two full-viewport fixed canvases sit behind everything:
+     - snowCanvas  : soft falling snow, present across the whole site
+     - petalCanvas : floating rose petals / flowers, used on demand
+============================================================ -->
+<canvas id="snowCanvas" class="ambient-canvas"></canvas>
+<canvas id="petalCanvas" class="ambient-canvas"></canvas>
+
+<!-- ============================================================
+     GLOBAL MUSIC PLAYER (persistent mini control, bottom corner)
+     Controls whatever track is "active" — main theme or a letter song.
+============================================================ -->
+<div class="music-player" id="musicPlayer" aria-hidden="false">
+  <button class="player-toggle" id="playerToggle" aria-label="Play or pause music">
+    <span class="player-disc">
+      <svg viewBox="0 0 24 24" class="icon-play" id="iconPlay"><path d="M8 5v14l11-7z"/></svg>
+      <svg viewBox="0 0 24 24" class="icon-pause" id="iconPause" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </span>
+  </button>
+  <div class="player-meta">
+    <p class="player-track" id="playerTrack">Tap the cake to begin our song</p>
+    <div class="player-bar">
+      <div class="player-progress" id="playerProgress"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SHARED AUDIO ELEMENT
+     One <audio> tag is reused for every track (main theme + letters)
+     so volume fades / crossfades are simple to manage in JS.
+============================================================ -->
+<audio id="bgAudio" preload="none" loop></audio>
+
+<!-- ====================================================================
+     1. LANDING PAGE
+     Full-screen intro. Animated title, floating petals, snow, parallax
+     rose frame, and the gift-opening button.
+==================================================================== -->
+<section id="landing" class="page landing">
+  <div class="landing-parallax" data-parallax>
+    <div class="bokeh bokeh--a"></div>
+    <div class="bokeh bokeh--b"></div>
+    <div class="bokeh bokeh--c"></div>
+  </div>
+
+  <div class="landing-frame">
+    <img class="corner-rose corner-rose--tl" src="love-for-you-kitty.jpg" alt="" aria-hidden="true">
+    <img class="corner-rose corner-rose--br" src="hello-kitty.gif" alt="" aria-hidden="true">
+  </div>
+
+  <div class="landing-content">
+    <p class="eyebrow-script">a little book made just for</p>
+    <h1 class="landing-title">
+      <span class="title-line title-line--1">Happy</span>
+      <span class="title-line title-line--2">Birthday</span>
+      <span class="title-line title-line--3">Nonyyyy</span>
+    </h1>
+    <p class="landing-sub">كل حاجه هنا متكفيش تعبر انا بحبك ازاي مهما قولت.<br>open it slowly. it's all for youuu</p>
+
+    <button class="btn-gift" id="openGiftBtn">
+      <span class="btn-gift__cake">🎂</span>
+      <span class="btn-gift__label">Open Your Gift</span>
+    </button>
+    <p class="landing-hint">(شغلي الصوت و البسي السماعه ينوني)</p>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span></span>
+    <p>انزلي واحده واحده</p>
+  </div>
+</section>
+
+<!-- ====================================================================
+     2. MEMORY TIMELINE
+     A vertical, cinematic timeline of memory cards. Each card reveals
+     on scroll with a soft cinematic transition + floating petals.
+==================================================================== -->
+<section id="timeline" class="page timeline-section">
+  <header class="section-head">
+    <p class="section-eyebrow">our story so far</p>
+    <h2 class="section-title">A Timeline of Us</h2>
+    <p class="section-desc">small moments, kept safe, placed in order — placeholder dates &amp; captions for you حبيبي.</p>
+  </header>
+
+  <div class="timeline-track" id="timelineTrack">
+    <!-- Timeline cards are injected by js/timeline.js using TIMELINE_DATA -->
+  </div>
+</section>
+
+<!-- ====================================================================
+     3. LETTERS SECTION (main part)
+     A grid of envelopes. Each one opens a unique full-screen letter
+     with its own background, mood, animation, song & typography.
+==================================================================== -->
+<section id="letters" class="page letters-section">
+  <header class="section-head">
+    <p class="section-eyebrow">made just for you</p>
+    <h2 class="section-title">Five Letters, Five Feelings</h2>
+    <p class="section-desc">هيعجبوكيييي — بصي بس فيهم تداااا.</p>
+  </header>
+
+  <div class="envelope-grid" id="envelopeGrid">
+    <!-- Envelopes injected by js/letters.js using LETTERS_DATA -->
+  </div>
+</section>
+
+<!-- Full-screen letter reader overlay (single reusable shell, themed per-letter via data attribute) -->
+<div class="letter-overlay" id="letterOverlay" data-mood="">
+  <canvas class="letter-fx-canvas" id="letterFxCanvas"></canvas>
+  <button class="letter-close" id="letterClose" aria-label="Close letter">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+
+  <div class="letter-deco" id="letterDeco" aria-hidden="true"></div>
+
+  <div class="letter-paper" id="letterPaper">
+    <p class="letter-kicker" id="letterKicker">letter one</p>
+    <h3 class="letter-heading" id="letterHeading">Title</h3>
+    <div class="letter-body" id="letterBody">
+      <!-- letter text injected here -->
+    </div>
+    <p class="letter-sign" id="letterSign">— always yours</p>
+  </div>
+
+  <div class="letter-nav">
+    <button class="letter-nav__btn" id="letterPrev" aria-label="Previous letter">‹</button>
+    <span class="letter-nav__dots" id="letterDots"></span>
+    <button class="letter-nav__btn" id="letterNext" aria-label="Next letter">›</button>
+  </div>
+</div>
+
+<!-- ====================================================================
+     4. SPECIAL MOMENTS SECTION
+     Interactive garden: click flowers to reveal hidden little notes.
+==================================================================== -->
+<section id="special" class="page special-section">
+  <header class="section-head">
+    <p class="section-eyebrow">a secret garden</p>
+    <h2 class="section-title">Click Every Flower</h2>
+    <p class="section-desc">some things I only wanted to whisper. find them all, if you can.</p>
+  </header>
+
+  <div class="garden" id="garden">
+    <!-- Flower hotspots injected by js/special.js using GARDEN_DATA -->
+  </div>
+
+  <p class="garden-progress" id="gardenProgress">0 / 0 secrets found</p>
+</section>
+
+<!-- Popup note shown when a flower is clicked -->
+<div class="note-popup" id="notePopup">
+  <div class="note-card">
+    <button class="note-close" id="noteClose" aria-label="Close note">×</button>
+    <p class="note-text" id="noteText"></p>
+  </div>
+</div>
+
+<!-- ====================================================================
+     5. PHOTO GALLERY
+     Masonry layout, cinematic reveal, lightbox, heart reactions.
+==================================================================== -->
+<section id="gallery" class="page gallery-section">
+  <header class="section-head">
+    <p class="section-eyebrow">kept &amp; cherished</p>
+    <h2 class="section-title">Our Little Gallery</h2>
+    <p class="section-desc">tap any photo to look closer. tap the heart if it makes you smile.</p>
+  </header>
+
+  <div class="masonry" id="masonryGrid">
+    <!-- Gallery items injected by js/gallery.js using GALLERY_DATA -->
+  </div>
+</section>
+
+<!-- Lightbox overlay -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <button class="lightbox-arrow lightbox-arrow--prev" id="lightboxPrev" aria-label="Previous">‹</button>
+  <div class="lightbox-stage" id="lightboxStage"></div>
+  <button class="lightbox-arrow lightbox-arrow--next" id="lightboxNext" aria-label="Next">›</button>
+  <button class="lightbox-heart" id="lightboxHeart" aria-label="React with a heart">🤍</button>
+</div>
+
+<!-- ====================================================================
+     6. FINAL PAGE
+     A big emotional ending: roses, snow, final message, replay button.
+==================================================================== -->
+<section id="finale" class="page finale-section">
+  <div class="finale-roses" aria-hidden="true">
+    <span class="rose">🌹</span><span class="rose">🌹</span><span class="rose">🌹</span>
+    <span class="rose">🌹</span><span class="rose">🌹</span>
+  </div>
+
+  <div class="finale-content">
+    <p class="finale-eyebrow">that's the book, for now</p>
+    <h2 class="finale-title">However Far,<br>However Long —<br><span>It's Always Been You.</span></h2>
+    <p class="finale-message" id="finaleMessage">
+      Placeholder: write your real closing words here. Something about how every
+      memory above is only the beginning, and the next chapter is still being written,
+      together, one ordinary beautiful day at a time. I love you — happy birthday.
+    </p>
+    <p class="finale-sign">— with all my heart, always</p>
+
+    <button class="btn-replay" id="replayBtn">
+      <span>↺</span> Replay Our Story
+    </button>
+  </div>
+
+  <div class="finale-snowbed" aria-hidden="true"></div>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT MODULES (load order matters: data → engines → ui)
+============================================================ -->
+<script src="data.js"></script>
+<script src="snow.js"></script>
+<script src="petals.js"></script>
+<script src="audio.js"></script>
+<script src="landing.js"></script>
+<script src="timeline.js"></script>
+<script src="letters.js"></script>
+<script src="special.js"></script>
+<script src="gallery.js"></script>
+<script src="finale.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
